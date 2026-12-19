@@ -91,10 +91,10 @@ const pedidoBase = (o = {}) => ({ nombre: 'Cliente Prueba', celular: '3105550000
   t('código inexistente no crea visita', c === 1, c);
 
   r = await web.post('/api/pedido', pedidoBase({ vid: 'visitanteuno1', ref: codA }));
-  t('pedido de cliente que llegó por Ana OK', r.s === 200 && r.j.id === 1 && r.j.total === 290000, r);
+  t('pedido de cliente que llegó por Ana OK', r.s === 200 && r.j.id === 1 && r.j.total === 220000, r);
   let p = (await pool.query('select * from pedidos where id=1')).rows[0];
   t('pedido asociado a Ana', p.vendedor_id === 1);
-  t('precio del servidor: 4 puestos $290.000', p.precio_unitario === 290000 && p.total === 290000);
+  t('precio del servidor: 4 puestos $220.000', p.precio_unitario === 220000 && p.total === 220000);
 
   // Primero gana: visita a Ana y luego a Beto → Ana
   await web.post('/api/visita', { ref: codA, vid: 'visitantedos2' });
@@ -146,7 +146,7 @@ const pedidoBase = (o = {}) => ({ nombre: 'Cliente Prueba', celular: '3105550000
   r = await v.post('/api/pedido', pedidoBase({ cantidad: 0 })); t('cantidad 0 rechazada', r.s === 400);
   r = await v.post('/api/pedido', pedidoBase({ precio: 1, total: 1, precio_unitario: 1 }));
   p = (await pool.query('select * from pedidos where id=$1', [r.j.id])).rows[0];
-  t('el cliente no puede imponer el precio', p.total === 290000, p);
+  t('el cliente no puede imponer el precio', p.total === 220000, p);
   const antes = (await pool.query('select count(*)::int c from pedidos')).rows[0].c;
   r = await v.post('/api/pedido', pedidoBase({ web: 'soy-bot' }));
   const desp = (await pool.query('select count(*)::int c from pedidos')).rows[0].c;
